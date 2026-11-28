@@ -69,7 +69,8 @@ const SP=[
 {rot:1,r:[[0,20,120,113],[120,52,48,81],[120,20,32,32]],c:[78,67],k:.43},
 {rot:0,r:[[25,43,316,316]],c:[183,201],k:.23,circ:[183,201,157]}
 ];
-const IM=FILES.map((f,n)=>{const i=new Image();i.onload=()=>{if(st==='menu')menu()};i.onerror=()=>{if(!i.dataset.fb){i.dataset.fb=1;i.src=IMG_DATA[n]}};i.src=f;return i});
+const NAMES=FILES.map(f=>f.split('/').pop()),BASES=['../images/','images/',''];
+const IM=NAMES.map((f,n)=>{const i=new Image();let k=0;i.onload=()=>{if(st==='menu')menu()};i.onerror=()=>{k++;if(k<BASES.length)i.src=BASES[k]+f;else if(k===BASES.length)i.src=IMG_DATA[n]};i.src=BASES[0]+f;return i});
 function spr(g,x,y,id,s){
  const d=SP[id],im=IM[id];if(!im.complete||!im.naturalWidth)return;
  g.save();g.translate(x,y);if(d.rot)g.rotate(-Math.PI/2);const k=d.k*s/20;g.scale(k,k);
@@ -124,7 +125,7 @@ function info(locked){
  const el=document.getElementById('info');if(!el)return;
  if(locked){el.innerHTML='<h2>？？？</h2><p>通關第 10 關即可解鎖隱藏戰機。</p>';return}
  const p=P[sel];
- el.innerHTML=`<img class="ref" src="${FILES[sel]}" onerror="this.onerror=null;this.src=IMG_DATA[${sel}]" alt="${p.n}"><h2>${p.n}</h2><p>${p.d}</p><div class="bars"><span>耐久 ${'■'.repeat(p.hp)}</span><span>速度 ${'■'.repeat(p.sp)}</span></div>`;
+ el.innerHTML=`<img class="ref" src="${IM[sel].src}" onerror="this.onerror=null;this.src=IMG_DATA[${sel}]" alt="${p.n}"><h2>${p.n}</h2><p>${p.d}</p><div class="bars"><span>耐久 ${'■'.repeat(p.hp)}</span><span>速度 ${'■'.repeat(p.sp)}</span></div>`;
 }
 
 const exb=document.getElementById('ex');
